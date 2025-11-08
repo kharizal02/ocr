@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📄 Scan Surat Jalan - Export Excel Profesional</title>
+    <link rel="stylesheet" href="style.css">
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Scanner Surat Jalan</h1>
+        <p class="subtitle">Export Excel dengan Format Tabel Profesional</p>
+        <div class="header-line"></div>
+
+        <div class="upload-section">
+            <input type="file" id="uploadInput" accept="image/*" style="display:none">
+            <button class="btn btn-primary" onclick="document.getElementById('uploadInput').click()">
+                📁 Upload Gambar
+            </button>
+            <button class="btn btn-primary" id="scanCamera">
+                📷 Scan dari Kamera
+            </button>
+        </div>
+
+        <div id="dragDropArea">
+            <p style="font-size: 18px; margin-bottom: 10px;">🖼️ Drag & Drop Gambar di Sini</p>
+            <p style="color: #7f8c8d; font-size: 14px;">atau klik tombol di atas untuk upload</p>
+        </div>
+
+        <div id="loading">
+            <div class="spinner"></div>
+            <p style="font-weight: 600; color: #856404;">🔍 Memindai dokumen...</p>
+            <p style="font-size: 13px; color: #856404; margin-top: 5px;">Mohon tunggu sebentar</p>
+        </div>
+
+        <div id="resultTableContainer">
+            <div class="results-header">
+                <h3>📊 Hasil Scan</h3>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                <thead>
+                    <tr>
+                        <th>Delivery No.</th>
+                        <th>Delivery Date</th>
+                        <th>FO No</th>
+                        <th>Means of Trsp No.</th>
+                        <th>Ship-to address</th>
+                        <th>Gross Weight (QTY)</th>
+                        <th style="width: 80px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="resultBody">                </tbody>
+            </table>
+            </div>
+
+            <div class="export-section">
+                <button class="btn btn-success" id="exportExcel">
+                    📥 Download Excel (Format Profesional)
+                </button>
+                <div id="successMessage" style="display:none;" class="success-badge">
+                    ✅ File berhasil didownload!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
